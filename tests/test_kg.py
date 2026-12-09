@@ -28,7 +28,7 @@ def note(vault, title, body="", **meta):
 class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.root = Path(self.tmp.name)
+        self.root = Path(self.tmp.name).resolve()  # Windows temp dirs can be 8.3 short names
         (self.root / ".git").mkdir()
         V.init(self.root)
         self.v = self.root / "knowledge"
