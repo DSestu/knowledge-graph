@@ -1,0 +1,8 @@
+{
+  "name": "knowledge-graph",
+  "version": "0.1.0",
+  "description": "A self-improving knowledge base in every repo: Obsidian-compatible linked notes that agents read before working and write back while working.",
+  "author": {"name": "DSestu"},
+  "license": "MIT",
+  "keywords": ["knowledge-base", "obsidian", "memory", "rag", "wikilinks"]
+}
