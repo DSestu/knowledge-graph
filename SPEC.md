@@ -24,7 +24,7 @@ Build order: vault → loop, search → tiers → ingest → harvest → site.
 
 ## Tech stack
 
-- Python ≥ 3.9, standard library only for the default path (`sqlite3` with FTS5, `json`, `re`).
+- Python ≥ 3.10, standard library only for the default path (`sqlite3` with FTS5, `json`, `re`).
 - Opt-in, fetched on demand through `uv run --with …`: `fastembed` (embeddings), `markitdown[all]` (ingest).
 - Opt-in, user-installed: `claude` CLI and `gh` (harvest `--apply`), Node + git (site).
 
