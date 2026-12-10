@@ -62,6 +62,10 @@ class VaultTest(Base):
         self.assertTrue(created)
         self.assertEqual(V.parse(path.read_text())[0]["description"], "lost customers")
 
+    def test_slug_keeps_titles_readable(self):
+        self.assertEqual(V.slug("Package manager: pnpm"), "Package manager pnpm")
+        self.assertEqual(V.slug("a/b?"), "a b")
+
     def test_check_finds_problems(self):
         note(self.v, "Good", "see [[Bad]]")
         note(self.v, "Bad", "mail a.b@example.com and [[Missing]]", status="weird")
@@ -157,6 +161,19 @@ class HarvestTest(unittest.TestCase):
             self.assertIn("<email>", c["corrections"][0]["text"])
             self.assertEqual(c["errors"][0]["tool"], "Bash")
             self.assertIn("make test", c["errors"][0]["input"])
+
+
+class OpenPrTest(unittest.TestCase):
+    def test_finds_open_harvest_branch_only(self):
+        from unittest import mock
+        out = mock.Mock(stdout="feat/x\nharvest/20261210-1552\n")
+        with mock.patch.object(H.shutil, "which", return_value="/bin/gh"), \
+                mock.patch.object(H.subprocess, "run", return_value=out):
+            self.assertEqual(H.open_pr("."), "harvest/20261210-1552")
+        out.stdout = "feat/x\n"
+        with mock.patch.object(H.shutil, "which", return_value="/bin/gh"), \
+                mock.patch.object(H.subprocess, "run", return_value=out):
+            self.assertIsNone(H.open_pr("."))
 
 
 class CliTest(unittest.TestCase):
