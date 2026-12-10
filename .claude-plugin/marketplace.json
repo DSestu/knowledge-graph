@@ -1,0 +1,16 @@
+{
+  "name": "knowledge-graph",
+  "owner": {
+    "name": "DSestu"
+  },
+  "metadata": {
+    "description": "Self-improving, Obsidian-compatible knowledge base for every repo."
+  },
+  "plugins": [
+    {
+      "name": "knowledge-graph",
+      "source": "./",
+      "description": "A self-improving knowledge base in every repo: Obsidian-compatible linked notes that agents read before working and write back while working."
+    }
+  ]
+}

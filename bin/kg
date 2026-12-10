@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+"""kg: self-improving knowledge base CLI (knowledge-graph Claude Code plugin)."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from kg.cli import main  # noqa: E402
+
+main()

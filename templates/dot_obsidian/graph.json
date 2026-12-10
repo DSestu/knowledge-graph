@@ -1,0 +1,10 @@
+{
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "colorGroups": [
+    {"query": "path:sources", "color": {"a": 1, "rgb": 5431378}},
+    {"query": "[\"status\":stale]", "color": {"a": 1, "rgb": 11184810}}
+  ]
+}
