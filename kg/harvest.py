@@ -88,6 +88,15 @@ For each keeper: run `kg search` first; update the matching note if one exists
 New notes keep `status: auto`. At most 10 notes. Finish with `kg index` and `kg check`, fixing any problem."""
 
 
+def open_pr(root):
+    """Head branch of an open harvest PR, if any: last_harvest only reaches main when it merges."""
+    if not shutil.which("gh"):
+        return None  # apply() reports the missing tool
+    r = subprocess.run(["gh", "pr", "list", "--state", "open", "--json", "headRefName",
+                        "--jq", ".[].headRefName"], cwd=root, capture_output=True, text=True)
+    return next((b for b in r.stdout.split() if b.startswith("harvest/")), None)
+
+
 def apply(root, cands, kg_cmd):
     """In a temporary git worktree: LLM writes notes, then branch → commit → push → PR (no merge)."""
     for tool in ("git", "claude", "gh"):

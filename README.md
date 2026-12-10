@@ -43,7 +43,7 @@ Pick a host that has `claude`, `gh` and push access, then for example:
 0 7 * * 1-5  cd /path/to/repo && kg harvest --apply
 ```
 
-The PR is never merged automatically.
+The PR is never merged automatically. A run is skipped while an earlier harvest PR is still open.
 
 ## Why this design
 

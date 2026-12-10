@@ -91,7 +91,7 @@ def cmd_new(a):
     path, created = V.new(v, a.title, a.type, a.alias, a.desc or "",
                           folder="sources" if a.type == "source" else "notes")
     if created:
-        print(f"created {path.relative_to(v.parent)}: write the body, link with [[...]]")
+        print(f"created {path.relative_to(v.parent)}: write the body; other notes link to it as [[{path.stem}]]")
     else:
         sys.exit(f"exists: {path.relative_to(v.parent)} (update it instead)")
 
@@ -136,6 +136,10 @@ def cmd_harvest(a):
     if a.apply:
         if not (cands["corrections"] or cands["errors"]):
             print("nothing new to harvest")
+            return
+        pending = H.open_pr(v.parent)
+        if pending:
+            print(f"skipped: harvest PR from {pending} is still open; merge or close it first")
             return
         print(f"opened PR from branch {H.apply(v.parent, cands, KG)}")
     else:

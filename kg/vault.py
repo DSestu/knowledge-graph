@@ -143,7 +143,7 @@ def init(root="."):
 
 
 def slug(title):
-    return BAD_FILENAME.sub("-", title).strip(" .-") or "untitled"
+    return re.sub(r"\s+", " ", BAD_FILENAME.sub(" ", title)).strip(" .-") or "untitled"
 
 
 def existing(notes, *names):
